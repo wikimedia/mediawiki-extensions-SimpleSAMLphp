@@ -5,6 +5,7 @@ namespace MediaWiki\Extension\SimpleSAMLphp\Factory;
 use MediaWiki\Config\Config;
 use MediaWiki\Extension\SimpleSAMLphp\SAMLClient;
 use MediaWiki\Extension\SimpleSAMLphp\SimpleSAMLphp;
+use Wikimedia\ObjectFactory\ObjectFactory;
 
 class SAMLClientFactory extends Base {
 
@@ -16,7 +17,7 @@ class SAMLClientFactory extends Base {
 	/**
 	 * @param Config $config
 	 * @param array $specs
-	 * @param Wikimedia\ObjectFactory\ObjectFactory|Wikimedia\ObjectFactory $objectFactory
+	 * @param ObjectFactory $objectFactory
 	 */
 	public function __construct( Config $config, $specs, $objectFactory ) {
 		$this->config = $config;

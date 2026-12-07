@@ -7,6 +7,7 @@ use MWException;
 use Psr\Log\LoggerAwareInterface;
 use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
+use Wikimedia\ObjectFactory\ObjectFactory;
 
 abstract class Base implements LoggerAwareInterface {
 
@@ -16,9 +17,9 @@ abstract class Base implements LoggerAwareInterface {
 	protected $registry = [];
 
 	/**
-	 * @var Wikimedia\ObjectFactory\ObjectFactory|Wikimedia\ObjectFactory
+	 * @var ObjectFactory
 	 */
-	protected $objetFactory = null;
+	protected $objectFactory = null;
 
 	/**
 	 * @var Logger
@@ -27,11 +28,11 @@ abstract class Base implements LoggerAwareInterface {
 
 	/**
 	 * @param array $registry
-	 * @param Wikimedia\ObjectFactory\ObjectFactory|Wikimedia\ObjectFactory $objectFactory
+	 * @param ObjectFactory $objectFactory
 	 */
 	public function __construct( array $registry, $objectFactory ) {
 		$this->registry = $registry;
-		$this->objetFactory = $objectFactory;
+		$this->objectFactory = $objectFactory;
 		$this->logger = new NullLogger();
 	}
 
@@ -52,7 +53,7 @@ abstract class Base implements LoggerAwareInterface {
 			throw new MWException( "No spec found for '$registryKey'!" );
 		}
 		$spec = $this->makeObjectFactorySpec( $this->registry[$registryKey] );
-		$object = $this->objetFactory->createObject( $spec, [
+		$object = $this->objectFactory->createObject( $spec, [
 			'assertClass' => $this->makeAssertClass()
 		] );
 
